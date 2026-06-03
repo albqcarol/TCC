@@ -1,43 +1,81 @@
-
 import React from "react";
-import { View, Text, StyleSheet, ScrollView } from "react-native";
+import { View, Text, StyleSheet, Image } from "react-native";
 
 export default function PerfilAluno() {
   return (
-    <ScrollView style={styles.container}>
-      <Text style={styles.title}>Perfil do Aluno</Text>
+    <View style={styles.container}>
+      <Image
+        source={{
+          uri: "https://i.pravatar.cc/200?img=1",
+        }}
+        style={styles.foto}
+      />
+
+      <Text style={styles.nome}>João Silva</Text>
+
+      <Text style={styles.info}>
+        Matrícula: 2025001
+      </Text>
+
+      <Text style={styles.info}>
+        Curso: Informática
+      </Text>
+
+      <Text style={styles.info}>
+        Status: Em acompanhamento
+      </Text>
 
       <View style={styles.card}>
-        <Text style={styles.name}>João Silva</Text>
-        <Text>Curso: Informática</Text>
-        <Text>Turma: 3º Ano A</Text>
-        <Text>Matrícula: 20231234</Text>
+        <Text>📄 Dados do aluno</Text>
       </View>
 
       <View style={styles.card}>
-        <Text style={styles.subtitle}>Observações</Text>
-        <Text>
-          Aluno apresenta dificuldade de concentração e organização de tarefas.
-        </Text>
+        <Text>📊 Relatórios</Text>
       </View>
 
       <View style={styles.card}>
-        <Text style={styles.subtitle}>Último Atendimento</Text>
-        <Text>18/05/2026</Text>
+        <Text>📝 Observações</Text>
       </View>
-    </ScrollView>
+
+      <View style={styles.card}>
+        <Text>📚 Histórico</Text>
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#fff", padding: 20 },
-  title: { fontSize: 28, fontWeight: "bold", marginBottom: 20 },
-  name: { fontSize: 22, fontWeight: "bold", marginBottom: 10 },
-  subtitle: { fontWeight: "bold", marginBottom: 8 },
+  container: {
+    flex: 1,
+    backgroundColor: "#DCEAF5",
+    padding: 20,
+    alignItems: "center",
+  },
+
+  foto: {
+    width: 140,
+    height: 140,
+    borderRadius: 70,
+    marginBottom: 20,
+  },
+
+  nome: {
+    fontSize: 28,
+    fontWeight: "bold",
+    color: "#244A69",
+    marginBottom: 15,
+  },
+
+  info: {
+    fontSize: 16,
+    marginBottom: 5,
+  },
+
   card: {
-    backgroundColor: "#f5f5f5",
+    width: "100%",
+    backgroundColor: "#fff",
     padding: 18,
     borderRadius: 12,
-    marginBottom: 15,
+    marginTop: 12,
   },
 });
